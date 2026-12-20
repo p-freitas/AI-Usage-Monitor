@@ -57,6 +57,13 @@ int main() {
     CHECK(usage.used[ai::FiveHours] == 4 && usage.used[ai::Week] == 93);
     CHECK(usage.resetsAt[0] == localTime(2027, 1, 1, 0, 4));
     CHECK(usage.resetsAt[1] == localTime(2027, 1, 2, 15, 0));
+    const char* inlineScreen =
+        "Current session: 2% used \xc2\xb7 10m of 5h \xc2\xb7 resets 12:04am (America/Sao_Paulo)\r\n"
+        "Current week (all models): 10% used \xc2\xb7 day 5 of 7 \xc2\xb7 resets Jan 2, 11am (America/Sao_Paulo)";
+    usage = ai::ParseClaude(ai::TerminalRows(inlineScreen), refreshing, claudeNow);
+    CHECK(usage.used[ai::FiveHours] == 2 && usage.used[ai::Week] == 10);
+    CHECK(usage.resetsAt[0] == localTime(2027, 1, 1, 0, 4));
+    CHECK(usage.resetsAt[1] == localTime(2027, 1, 2, 11, 0));
     CHECK(ai::ParseClaudeReset("Resets Nov 25, 12pm (America/Sao_Paulo)",
         localTime(2026, 11, 23, 1, 0)) == localTime(2026, 11, 25, 12, 0));
     CHECK(ai::ParseClaudeReset("Resets Feb 30, 3pm", localTime(2027, 2, 27, 8, 0)) == 0);
