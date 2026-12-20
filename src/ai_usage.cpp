@@ -681,7 +681,9 @@ Reading ReadClaude(Cli& cli) {
                     typed = true;
                 }
                 // Confirm the built-in command in autocomplete before pressing Enter.
-                if (typed && ContainsText(rows, "Show session cost, plan usage")) {
+                // Claude Code 2.1.353+ announces only "[N suggestions]" in screen reader mode.
+                if (typed && (ContainsText(rows, "Show session cost, plan usage") ||
+                              ContainsText(rows, " suggestion"))) {
                     if (!cli.Send("\r")) return {{}, Connection::Unavailable};
                     submitted = true;
                 }

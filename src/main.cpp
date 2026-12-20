@@ -9,6 +9,7 @@
 #include <ctime>
 
 #include "ai_usage.h"
+#include "app_version.h"
 #include "update_apply.h"
 #include "update_win.h"
 #include "widget.h"
@@ -690,7 +691,7 @@ INT_PTR CALLBACK SettingsProc(HWND dlg, UINT msg, WPARAM wp, LPARAM lp) {
         g_settingsSection = ui::Font(DialogPx(dlg,16), FW_SEMIBOLD);
         g_settingsSymbols = ui::SymbolFont(DialogPx(dlg,13));
         g_settingsSmallSymbols = ui::SymbolFont(DialogPx(dlg,10));
-        SetDlgItemTextW(dlg, IDC_SETTINGS_TITLE, L"AI Usage Monitor \u2014 Settings");
+        SetDlgItemTextW(dlg, IDC_SETTINGS_TITLE, L"AI Usage Monitor " AUM_VERSION_WSTRING L" \u2014 Settings");
         for (auto id : {IDC_SETTINGS_TITLE, IDC_PROVIDERS_TITLE, IDC_DISPLAY_TITLE, IDC_RESET_TITLE, IDC_WARNINGS_TITLE})
             SendDlgItemMessageW(dlg, id, WM_SETFONT, reinterpret_cast<WPARAM>(g_settingsSection), FALSE);
         for (auto id : settingsCombos) SetWindowSubclass(GetDlgItem(dlg,id), SettingsCombo, 1, 0);
