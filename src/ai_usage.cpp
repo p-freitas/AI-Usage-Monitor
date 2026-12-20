@@ -554,6 +554,7 @@ std::array<std::string, TERMINAL_ROWS> TerminalRows(const std::string& output) {
 
 long long ParseClaudeReset(const std::string& row, time_t now) {
     auto label = row.find("Resets ");
+    if (label == std::string::npos) label = row.find("resets ");
     if (label == std::string::npos) return 0;
     const char* clock = row.c_str() + label + sizeof("Resets ") - 1;
     // Claude prints an en-US clock in the local time zone, with a date for weekly limits.
@@ -613,7 +614,8 @@ Usage ParseClaude(const std::array<std::string, TERMINAL_ROWS>& rows, bool& refr
         bool session = title.find("Current session") != std::string::npos;
         bool week = title.find("Current week (all models)") != std::string::npos;
         if (!session && !week) continue;
-        const auto& meter = rows[i + 1];
+        // Claude Code 2.1.353+ prints "Current session: 2% used ... resets 3:10pm" on one row.
+        const auto& meter = title.find("% used") != std::string::npos ? title : rows[i + 1];
         size_t end = meter.find("% used");
         if (end == std::string::npos) continue;
         size_t start = end;
